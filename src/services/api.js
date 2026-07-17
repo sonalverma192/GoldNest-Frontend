@@ -5,6 +5,7 @@ const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   timeout: 15000,
 });
+console.log("API URL:", import.meta.env.VITE_API_URL);
 
 // Request Interceptor: Inject JWT token into headers
 axiosInstance.interceptors.request.use(
