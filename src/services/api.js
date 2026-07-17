@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create configured Axios instance
 const axiosInstance = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL,
   timeout: 15000,
 });
 
@@ -30,7 +30,7 @@ axiosInstance.interceptors.response.use(
 
     if (error.response) {
       customError.message = error.response.data?.message || error.response.statusText;
-      
+
       // Auto logout trigger on unauthorized requests (401 status)
       if (error.response.status === 401) {
         localStorage.removeItem('token');
@@ -44,7 +44,7 @@ axiosInstance.interceptors.response.use(
     } else {
       customError.message = error.message;
     }
-    
+
     return Promise.reject(customError);
   }
 );
