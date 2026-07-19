@@ -953,3 +953,374 @@ body.light-theme .btn-track-premium:hover {
 .manage-btn-delete:active {
   transform: scale(0.98);
 }
+
+/* =========================================================================
+   RESPONSIVE OVERRIDES (No Hamburger/Drawer Menu, Permanent Sidebar Layout)
+   ========================================================================= */
+
+/* --- Document Layout Safety --- */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* --- Keep Sidebar & Content Side-By-Side permanently --- */
+.dashboard-container {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+}
+
+/* Base Desktop Sidebar style (always override position fixed & d-none) */
+.dashboard-container > div.d-none.d-lg-block {
+  display: block !important;
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  z-index: 1030 !important;
+  flex-shrink: 0 !important;
+  transition: var(--transition-smooth);
+}
+
+/* Main Content Area adjustments */
+.main-content {
+  flex-grow: 1 !important;
+  margin-left: 0 !important; /* Sidebar is now inline in flex container */
+  min-width: 0 !important; /* Crucial to prevent horizontal flex overflow */
+  width: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.content-area {
+  flex-grow: 1 !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+/* --- Disable & Hide Mobile Drawer Menus, Hamburger, & Backdrop Overlays --- */
+nav.navbar button.d-lg-none,
+nav.navbar button.border-0.d-lg-none,
+nav.navbar button[aria-label="Toggle Navigation Sidebar"],
+.dashboard-container div.position-fixed.d-lg-none,
+div.position-fixed.w-100.h-100.top-0.start-0.d-lg-none,
+.dashboard-container > div.d-none.d-lg-block button.d-lg-none {
+  display: none !important;
+}
+
+/* --- Responsive Width Breakpoints for Permanent Sidebar & Content --- */
+
+/* 1. Desktop (>1200px) */
+@media (min-width: 1200px) {
+  .dashboard-container > div.d-none.d-lg-block {
+    width: 260px !important;
+  }
+}
+
+/* 2. Laptop (992px - 1200px) */
+@media (max-width: 1200px) and (min-width: 992px) {
+  .dashboard-container > div.d-none.d-lg-block {
+    width: 200px !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block h4 {
+    font-size: 1.1rem !important;
+  }
+}
+
+/* 3. Tablet (768px - 991px) */
+@media (max-width: 991.98px) and (min-width: 768px) {
+  .dashboard-container > div.d-none.d-lg-block {
+    width: 85px !important;
+  }
+  /* Show G logo only */
+  .dashboard-container > div.d-none.d-lg-block h4 {
+    visibility: hidden !important;
+    height: 24px !important;
+    position: relative !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block h4::after {
+    content: 'G' !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: var(--primary) !important;
+    font-weight: 800 !important;
+    font-size: 1.4rem !important;
+    top: 0 !important;
+  }
+}
+
+/* 4. Mobile (below 768px) */
+@media (max-width: 767.98px) {
+  .dashboard-container > div.d-none.d-lg-block {
+    width: 75px !important;
+  }
+  /* Show G logo only */
+  .dashboard-container > div.d-none.d-lg-block h4 {
+    visibility: hidden !important;
+    height: 24px !important;
+    position: relative !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block h4::after {
+    content: 'G' !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: var(--primary) !important;
+    font-weight: 800 !important;
+    font-size: 1.3rem !important;
+    top: 0 !important;
+  }
+}
+
+/* 5. Small Mobile (below 480px) */
+@media (max-width: 479.98px) {
+  .dashboard-container > div.d-none.d-lg-block {
+    width: 65px !important;
+  }
+  /* Show G logo only */
+  .dashboard-container > div.d-none.d-lg-block h4 {
+    visibility: hidden !important;
+    height: 24px !important;
+    position: relative !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block h4::after {
+    content: 'G' !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: var(--primary) !important;
+    font-weight: 800 !important;
+    font-size: 1.2rem !important;
+    top: 0 !important;
+  }
+}
+
+/* --- Narrow Sidebar Content Compaction (Tablet, Mobile, Small Mobile) --- */
+@media (max-width: 991.98px) {
+  /* Reduce outer padding of the sidebar wrapper */
+  .dashboard-container > div.d-none.d-lg-block > div.d-flex {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  
+  /* User Profile Info section: hide name/role text, center image, strip border */
+  .dashboard-container > div.d-none.d-lg-block .rounded-3.d-flex {
+    padding: 6px !important;
+    justify-content: center !important;
+    border: none !important;
+    background-color: transparent !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block .rounded-3.d-flex .overflow-hidden {
+    display: none !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block .rounded-3.d-flex img.rounded-circle {
+    margin: 0 auto !important;
+    margin-right: 0 !important;
+  }
+
+  /* Navigation Links: hide names and badges, center icons */
+  .dashboard-container > div.d-none.d-lg-block ul li a span:not(.badge) {
+    display: none !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block ul li a span.badge {
+    display: none !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block ul li a div.d-flex {
+    gap: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block ul li a div.d-flex svg {
+    margin: 0 auto !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block ul li a {
+    padding: 10px !important;
+    justify-content: center !important;
+  }
+
+  /* Logout Button: hide text and center icon */
+  .dashboard-container > div.d-none.d-lg-block button.btn-link span {
+    display: none !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block button.btn-link {
+    padding: 10px !important;
+    justify-content: center !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block button.btn-link svg {
+    margin: 0 auto !important;
+  }
+}
+
+/* Extra padding adjustments for small mobile sidebar items */
+@media (max-width: 479.98px) {
+  .dashboard-container > div.d-none.d-lg-block > div.d-flex {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block ul li a {
+    padding: 8px !important;
+  }
+  .dashboard-container > div.d-none.d-lg-block button.btn-link {
+    padding: 8px !important;
+  }
+}
+
+/* --- Forms Full-Width Override on Small Screens --- */
+@media (max-width: 767.98px) {
+  .content-area form {
+    width: 100% !important;
+  }
+  .content-area form .col-12,
+  .content-area form .col-sm-6,
+  .content-area form .col-md-6,
+  .content-area form .col-lg-6,
+  .content-area form .col-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+  .content-area .form-control,
+  .content-area .form-select,
+  .content-area textarea,
+  .content-area .input-group {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --- Auto Scaling Images --- */
+img,
+.recent-order-product-img,
+.category-card-image,
+.product-card img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Prevent fixed height cover-image divs from causing distortion/overflow */
+@media (max-width: 767.98px) {
+  .cursor-pointer[style*="height: 450px"],
+  .cursor-pointer[style*="height:450px"] {
+    height: 300px !important;
+  }
+  .rounded-3.overflow-hidden[style*="height: 260px"],
+  .rounded-3.overflow-hidden[style*="height:260px"] {
+    height: 200px !important;
+  }
+}
+@media (max-width: 479.98px) {
+  .cursor-pointer[style*="height: 450px"],
+  .cursor-pointer[style*="height:450px"] {
+    height: 200px !important;
+  }
+  .rounded-3.overflow-hidden[style*="height: 260px"],
+  .rounded-3.overflow-hidden[style*="height:260px"] {
+    height: 150px !important;
+  }
+}
+
+/* --- Contact & Product Cards Auto-Wrapping --- */
+.contact-card,
+.contact-cards,
+.contact-cards-container,
+.contacts-list,
+.contacts-grid,
+.card-grid,
+.products-grid,
+.row.g-4 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+.contact-card, .product-card {
+  flex: 1 1 280px !important;
+  max-width: 100% !important;
+}
+
+/* --- Contact Detail / Product Details Page Vertical Stacking --- */
+@media (max-width: 767.98px) {
+  .contact-detail-page,
+  .contact-details,
+  .contact-detail-container,
+  .product-details-container,
+  .order-details-container,
+  .product-details-row {
+    flex-direction: column !important;
+    display: flex !important;
+  }
+  .contact-detail-page .row,
+  .contact-details .row,
+  .product-details-container .row,
+  .order-details-container .row {
+    flex-direction: column !important;
+    display: flex !important;
+  }
+  .contact-detail-page .col-6,
+  .contact-details .col-6,
+  .contact-detail-page .col-md-6,
+  .contact-details .col-md-6,
+  .product-details-container .col-md-6,
+  .order-details-container .col-md-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+}
+
+/* --- Recent Contacts / Activities & Charts Vertical Stacking --- */
+@media (max-width: 767.98px) {
+  .recent-contacts-row,
+  .contacts-charts-wrapper,
+  .dashboard-charts-row,
+  .recent-activities-container,
+  .row.g-4.mt-2.mb-5,
+  .row.g-4 {
+    flex-direction: column !important;
+    display: flex !important;
+  }
+  .recent-contacts,
+  .pie-chart-card,
+  .pie-chart,
+  .donut-chart-card,
+  .recent-orders-card,
+  .glass-card,
+  .col-lg-8,
+  .col-lg-4,
+  .col-md-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+}
+
+/* --- Buttons Visibility Protection --- */
+button,
+.btn,
+.btn-gradient,
+.btn-gradient-accent,
+.btn-track-premium,
+.manage-btn-edit,
+.manage-btn-delete {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  height: auto !important;
+  min-width: fit-content !important;
+  flex-shrink: 0 !important;
+}
+
+/* --- Anti-Overflow Rules (No Horizontal Scrolling) --- */
+.premium-table-container,
+.recent-orders-table-container,
+.table-responsive {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  -webkit-overflow-scrolling: touch;
+}
