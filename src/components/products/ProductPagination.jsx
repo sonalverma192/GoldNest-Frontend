@@ -16,10 +16,16 @@ const ProductPagination = ({ pagination, onPageChange }) => {
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className="btn btn-dark p-2 border-0"
-        style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', color: '#94a3b8' }}
+        className="btn btn-dark py-1.5 px-3 border-0"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.03)',
+          color: '#94a3b8',
+          fontSize: '0.85rem',
+          fontWeight: 600,
+          borderRadius: '6px',
+        }}
       >
-        <FiChevronLeft size={18} />
+        Previous
       </button>
 
       {pageNumbers.map((num) => (
@@ -42,10 +48,16 @@ const ProductPagination = ({ pagination, onPageChange }) => {
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page === pages}
-        className="btn btn-dark p-2 border-0"
-        style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', color: '#94a3b8' }}
+        className="btn btn-dark py-1.5 px-3 border-0"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.03)',
+          color: '#94a3b8',
+          fontSize: '0.85rem',
+          fontWeight: 600,
+          borderRadius: '6px',
+        }}
       >
-        <FiChevronRight size={18} />
+        Next
       </button>
     </div>
   );

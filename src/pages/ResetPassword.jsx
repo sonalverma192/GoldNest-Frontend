@@ -47,8 +47,9 @@ const ResetPassword = () => {
     <div
       className="d-flex justify-content-center align-items-center min-vh-100 px-3"
       style={{
-        backgroundColor: '#090d16',
-        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%)',
+        backgroundColor: 'var(--bg-primary)',
+        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.06) 0%, transparent 45%), radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 45%)',
+        transition: 'var(--transition-smooth)',
       }}
     >
       <motion.div
@@ -58,12 +59,10 @@ const ResetPassword = () => {
         className="w-100 glass-card p-4 p-sm-5"
         style={{
           maxWidth: '460px',
-          backgroundColor: 'rgba(15, 23, 42, 0.65)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
         <div className="mb-4 text-center">
-          <h3 className="text-white font-weight-bold" style={{ fontWeight: 800 }}>
+          <h3 className="font-weight-bold" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Choose New Password
           </h3>
           <p className="text-secondary mt-1" style={{ fontSize: '0.9rem' }}>
@@ -76,17 +75,18 @@ const ResetPassword = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
               New Password
             </label>
-            <div className="input-group">
-              <span className="input-group-text border-0" style={{ backgroundColor: 'rgba(255,255,255,0.04)', color: '#94a3b8' }}>
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
+              <span className="input-group-text border-0" style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
                 <FiLock size={16} />
               </span>
               <input
                 type="password"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min 6 characters"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -95,17 +95,18 @@ const ResetPassword = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
               Confirm Password
             </label>
-            <div className="input-group">
-              <span className="input-group-text border-0" style={{ backgroundColor: 'rgba(255,255,255,0.04)', color: '#94a3b8' }}>
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
+              <span className="input-group-text border-0" style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
                 <FiLock size={16} />
               </span>
               <input
                 type="password"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm password"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>

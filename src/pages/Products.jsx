@@ -2,6 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { ProductContext } from '../context/ProductContext';
+import { CategoryContext } from '../context/CategoryContext';
 import { productService } from '../services/productService';
 import PageHeader from '../components/common/PageHeader';
 import ProductCard from '../components/products/ProductCard';
@@ -21,6 +22,7 @@ import { toast } from 'react-toastify';
 
 const Products = () => {
   const { user } = useContext(AuthContext);
+  const { categories } = useContext(CategoryContext);
   const {
     products,
     loading,
@@ -71,6 +73,31 @@ const Products = () => {
       setCategory(categoryParam);
     }
   }, [searchParams, setCategory]);
+
+  const handleHorizontalCategoryClick = (catName) => {
+    if (catName === 'All') {
+      setCategory('');
+      setPage(1);
+      return;
+    }
+    const found = categories.find(
+      (c) => c.name.toLowerCase() === catName.toLowerCase()
+    );
+    if (found) {
+      setCategory(found._id);
+    } else {
+      // Set to dummy ObjectId so it yields 0 results
+      setCategory('000000000000000000000000');
+    }
+    setPage(1);
+  };
+
+  const getActiveCategoryName = () => {
+    if (!category) return 'All';
+    if (category === '000000000000000000000000') return '';
+    const found = categories.find((c) => c._id === category);
+    return found ? found.name : '';
+  };
 
   const handleCreateClick = () => {
     setSelectedProduct(null);
@@ -146,6 +173,31 @@ const Products = () => {
           )
         }
       />
+
+      {/* Horizontal Categories Filter Bar */}
+      <div className="horizontal-categories-nav mb-4">
+        {['All', 'Electronics', 'Fashion', 'Grocery', 'Furniture', 'Shoes', 'Beauty', 'Sports', 'Kitchen', 'Mobiles', 'Books', 'Accessories'].map((catName) => {
+          const activeCatName = getActiveCategoryName();
+          const isActive = (catName === 'All' && !category) || (activeCatName.toLowerCase() === catName.toLowerCase());
+          return (
+            <button
+              key={catName}
+              onClick={() => handleHorizontalCategoryClick(catName)}
+              className={`btn btn-sm px-4 py-2 rounded-pill font-weight-bold transition-all`}
+              style={{
+                fontSize: '0.9rem',
+                fontWeight: 600,
+                backgroundColor: isActive ? 'var(--primary)' : 'rgba(255, 255, 255, 0.03)',
+                borderColor: isActive ? 'var(--primary)' : 'var(--border-light)',
+                color: isActive ? '#fff' : 'var(--text-secondary)',
+                border: '1px solid',
+              }}
+            >
+              {catName}
+            </button>
+          );
+        })}
+      </div>
 
       {/* Advanced Filters Card */}
       <ProductFilter

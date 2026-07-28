@@ -72,7 +72,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       style={{
         backgroundColor: 'var(--bg-secondary)',
         borderRight: '1px solid var(--border-light)',
-        boxShadow: 'var(--shadow-premium)',
       }}
     >
       {/* Sidebar Header */}
@@ -82,20 +81,18 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           style={{ letterSpacing: '0.05em', fontWeight: 800, cursor: 'pointer', color: 'var(--text-primary)' }}
           onClick={() => navigate(user?.role === 'admin' ? '/admin/dashboard' : '/dashboard')}
         >
-          Gold<span style={{ color: 'var(--primary)' }}>Nest</span>
+          G<span className="sidebar-text">old</span><span className="sidebar-text" style={{ color: 'var(--primary)' }}>Nest</span>
         </h4>
-        <button className="btn btn-link text-secondary p-0 d-lg-none" onClick={toggleSidebar}>
-          <FiX size={24} />
-        </button>
       </div>
 
       {/* User Quick Info */}
       {user && (
         <div
-          className="d-flex align-items-center p-3 mb-4 rounded-3"
+          className="user-quick-info d-flex align-items-center p-3 mb-4"
           style={{
             backgroundColor: 'var(--bg-primary)',
             border: '1px solid var(--border-light)',
+            borderRadius: '12px',
           }}
         >
           <img
@@ -105,9 +102,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             }
             alt="User avatar"
             className="rounded-circle me-3"
-            style={{ width: '40px', height: '40px', objectFit: 'cover', border: '2px solid var(--primary)' }}
+            style={{ width: '40px', height: '40px', objectFit: 'cover', border: '2px solid var(--border-light)' }}
           />
-          <div className="overflow-hidden">
+          <div className="overflow-hidden user-info-text">
             <h6 className="m-0 text-truncate font-weight-bold" style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               {user.fullName}
             </h6>
@@ -115,7 +112,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               className="badge mt-1"
               style={{
                 fontSize: '0.65rem',
-                backgroundColor: user.role === 'admin' ? '#ef4444' : 'var(--primary)',
+                backgroundColor: user.role === 'admin' ? 'rgba(239, 68, 68, 0.15)' : 'var(--primary-glow)',
+                color: user.role === 'admin' ? '#ef4444' : 'var(--primary)',
+                border: `1px solid ${user.role === 'admin' ? 'rgba(239, 68, 68, 0.3)' : 'var(--border-light)'}`,
               }}
             >
               {user.role.toUpperCase()}
@@ -132,26 +131,22 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               <NavLink
                 to={item.path}
                 className={({ isActive }) =>
-                  `d-flex align-items-center justify-content-between p-3 rounded-3 text-decoration-none transition-all`
+                  `d-flex align-items-center justify-content-between p-3 text-decoration-none transition-all nav-link-item ${
+                    isActive ? 'text-primary' : 'text-secondary'
+                  }`
                 }
                 style={({ isActive }) => ({
-                  background: isActive ? 'linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%)' : 'transparent',
-                  border: isActive ? '1px solid rgba(255,255,255,0.1)' : '1px solid transparent',
-                  boxShadow: isActive ? '0 4px 14px var(--primary-glow)' : 'none',
-                  color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                  backgroundColor: isActive ? 'var(--primary-glow)' : 'transparent',
+                  borderRadius: '12px',
+                  border: isActive ? '1px solid var(--border-light)' : '1px solid transparent',
                 })}
-                onClick={() => {
-                  if (window.innerWidth < 992) {
-                    toggleSidebar();
-                  }
-                }}
               >
                 <div className="d-flex align-items-center gap-3">
                   {item.icon}
-                  <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>{item.name}</span>
+                  <span className="sidebar-text" style={{ fontSize: '0.95rem', fontWeight: 500 }}>{item.name}</span>
                 </div>
                 {item.badge !== undefined && item.badge !== null && (
-                  <span className="badge rounded-pill bg-danger" style={{ fontSize: '0.7rem' }}>
+                  <span className="badge rounded-pill bg-danger sidebar-badge" style={{ fontSize: '0.7rem' }}>
                     {item.badge}
                   </span>
                 )}
@@ -164,63 +159,31 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       {/* Logout Action */}
       <button
         onClick={handleLogout}
-        className="btn btn-link text-secondary text-decoration-none d-flex align-items-center gap-3 p-3 rounded-3 text-start border-0 w-100"
+        className="btn btn-link text-secondary text-decoration-none d-flex align-items-center gap-3 p-3 text-start border-0 w-100 logout-btn-item"
         style={{
           transition: 'var(--transition-smooth)',
           backgroundColor: 'transparent',
+          borderRadius: '12px',
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.color = '#ef4444';
           e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.05)';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.color = '#94a3b8';
+          e.currentTarget.style.color = 'var(--text-secondary)';
           e.currentTarget.style.backgroundColor = 'transparent';
         }}
       >
         <FiLogOut size={20} />
-        <span style={{ fontSize: '0.95rem', fontWeight: 500 }}>Logout</span>
+        <span className="sidebar-text" style={{ fontSize: '0.95rem', fontWeight: 500 }}>Logout</span>
       </button>
     </div>
   );
 
   return (
-    <>
-      {/* Mobile Backdrop overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
-            exit={{ opacity: 0 }}
-            onClick={toggleSidebar}
-            className="position-fixed w-100 h-100 top-0 start-0 d-lg-none"
-            style={{ backgroundColor: '#000', zIndex: 1040 }}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Desktop Sidebar (Fixed) */}
-      <div className="d-none d-lg-block position-fixed h-100 top-0 start-0" style={{ width: '260px', zIndex: 1030 }}>
-        {sidebarContent}
-      </div>
-
-      {/* Mobile Drawer Sidebar */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
-            className="position-fixed h-100 top-0 start-0 d-lg-none"
-            style={{ width: '280px', zIndex: 1050 }}
-          >
-            {sidebarContent}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+    <div className="sidebar-panel">
+      {sidebarContent}
+    </div>
   );
 };
 

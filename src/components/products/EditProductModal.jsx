@@ -186,11 +186,13 @@ const EditProductModal = ({ isOpen, onClose, onRefresh, product }) => {
             exit={{ scale: 0.95, opacity: 0 }}
             className="position-relative glass-card p-4 p-sm-5 w-100 my-4"
             style={{
-              maxWidth: '650px',
+              maxWidth: '850px',
               backgroundColor: 'var(--modal-bg)',
               border: '1px solid var(--border-light)',
               maxHeight: '90vh',
-              overflowY: 'auto',
+              overflowY: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
             }}
           >
             <div className="d-flex justify-content-between align-items-center mb-4">
@@ -202,331 +204,335 @@ const EditProductModal = ({ isOpen, onClose, onRefresh, product }) => {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit}>
-              <div className="row g-3 mb-3">
-                {/* Product Name */}
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Product Name *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control form-input border-0"
-                    value={productName}
-                    onChange={(e) => setProductName(e.target.value)}
-                    placeholder="e.g. Chocolate Cake"
-                    required
-                    disabled={loading}
-                  />
-                </div>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, overflow: 'hidden' }}>
+              <div className="modal-form-scroll-wrapper mb-4">
+                <div className="responsive-form-container">
+                  {/* Left Column: Form Fields */}
+                  <div className="d-flex flex-column gap-3">
+                    <div className="row g-2">
+                      {/* Product Name */}
+                      <div className="col-12 col-sm-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Product Name *
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-input border-0"
+                          value={productName}
+                          onChange={(e) => setProductName(e.target.value)}
+                          placeholder="e.g. Chocolate Cake"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
 
-                {/* Product Code */}
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Product Code *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control form-input border-0"
-                    value={productCode}
-                    onChange={(e) => setProductCode(e.target.value)}
-                    placeholder="e.g. PRD-CHOCO"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-              </div>
+                      {/* Product Code */}
+                      <div className="col-12 col-sm-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Product Code *
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-input border-0"
+                          value={productCode}
+                          onChange={(e) => setProductCode(e.target.value)}
+                          placeholder="e.g. PRD-CHOCO"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
+                    </div>
 
-              <div className="row g-3 mb-3">
-                {/* Category selection */}
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Category *
-                  </label>
-                  <select
-                    className="form-select"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    required
-                    disabled={loading}
-                  >
-                    <option value="">Select Category</option>
-                    {categories.map((cat) => (
-                      <option key={cat._id} value={cat._id}>
-                        {cat.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                    <div className="row g-2">
+                      {/* Category selection */}
+                      <div className="col-12 col-sm-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Category *
+                        </label>
+                        <select
+                          className="form-select"
+                          value={category}
+                          onChange={(e) => setCategory(e.target.value)}
+                          required
+                          disabled={loading}
+                        >
+                          <option value="">Select Category</option>
+                          {categories.map((cat) => (
+                            <option key={cat._id} value={cat._id}>
+                              {cat.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
 
-                {/* Available Stock */}
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Available Stock *
-                  </label>
-                  <input
-                    type="number"
-                    className="form-control form-input border-0"
-                    value={availableStock}
-                    onChange={(e) => setAvailableStock(e.target.value)}
-                    placeholder="e.g. 50"
-                    min="0"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-              </div>
+                      {/* Available Stock */}
+                      <div className="col-12 col-sm-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Available Stock *
+                        </label>
+                        <input
+                          type="number"
+                          className="form-control form-input border-0"
+                          value={availableStock}
+                          onChange={(e) => setAvailableStock(e.target.value)}
+                          placeholder="e.g. 50"
+                          min="0"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
+                    </div>
 
-              {/* Description */}
-              <div className="mb-3">
-                <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                  Description *
-                </label>
-                <textarea
-                  className="form-control form-input border-0"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe product details..."
-                  rows={3}
-                  required
-                  disabled={loading}
-                />
-              </div>
-
-              {/* Price Ranges */}
-              <div className="row g-3 mb-3">
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Min Price ($) *
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    className="form-control form-input border-0"
-                    value={minimumPrice}
-                    onChange={(e) => setMinimumPrice(e.target.value)}
-                    placeholder="0.00"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Max Price ($) *
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    className="form-control form-input border-0"
-                    value={maximumPrice}
-                    onChange={(e) => setMaximumPrice(e.target.value)}
-                    placeholder="0.00"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-
-              {/* Weight Ranges */}
-              <div className="row g-3 mb-3">
-                <div className="col-12 col-sm-4">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Min Weight *
-                  </label>
-                  <input
-                    type="number"
-                    className="form-control form-input border-0"
-                    value={minimumWeight}
-                    onChange={(e) => setMinimumWeight(e.target.value)}
-                    placeholder="e.g. 100"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-                <div className="col-12 col-sm-4">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Max Weight *
-                  </label>
-                  <input
-                    type="number"
-                    className="form-control form-input border-0"
-                    value={maximumWeight}
-                    onChange={(e) => setMaximumWeight(e.target.value)}
-                    placeholder="e.g. 500"
-                    required
-                    disabled={loading}
-                  />
-                </div>
-                <div className="col-12 col-sm-4">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    Weight Unit
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control form-input border-0"
-                    value={weightUnit}
-                    onChange={(e) => setWeightUnit(e.target.value)}
-                    placeholder="Gram"
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-
-              {/* Status parameters togglers */}
-              <div className="row g-3 mb-3">
-                <div className="col-6 d-flex align-items-center">
-                  <label
-                    className="d-flex align-items-center text-secondary cursor-pointer"
-                    style={{ fontSize: '0.85rem', userSelect: 'none' }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isAvailable}
-                      onChange={(e) => setIsAvailable(e.target.checked)}
-                      style={{ width: '18px', height: '18px', marginRight: '8px', accentColor: '#4f46e5' }}
-                      disabled={loading}
-                    />
-                    Is Available for Orders
-                  </label>
-                </div>
-                <div className="col-6 d-flex align-items-center">
-                  <label
-                    className="d-flex align-items-center text-secondary cursor-pointer"
-                    style={{ fontSize: '0.85rem', userSelect: 'none' }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isFeatured}
-                      onChange={(e) => setIsFeatured(e.target.checked)}
-                      style={{ width: '18px', height: '18px', marginRight: '8px', accentColor: '#4f46e5' }}
-                      disabled={loading}
-                    />
-                    Mark as Featured Product
-                  </label>
-                </div>
-              </div>
-
-              {/* SEO details */}
-              <div className="row g-3 mb-4">
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    SEO Meta Title (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control form-input border-0"
-                    value={metaTitle}
-                    onChange={(e) => setMetaTitle(e.target.value)}
-                    placeholder="Search Engine listing title"
-                    disabled={loading}
-                  />
-                </div>
-                <div className="col-12 col-sm-6">
-                  <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
-                    SEO Meta Description (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control form-input border-0"
-                    value={metaDescription}
-                    onChange={(e) => setMetaDescription(e.target.value)}
-                    placeholder="Search Engine description tag snippet"
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-
-              {/* Cover Image Upload */}
-              <div className="mb-4">
-                <label className="form-label text-secondary d-block" style={{ fontSize: '0.85rem' }}>
-                  Product Cover Image *
-                </label>
-
-                {imagePreview ? (
-                  <div className="position-relative rounded mb-2 overflow-hidden" style={{ height: '140px' }}>
-                    <img src={imagePreview} alt="Preview" className="w-100 h-100" style={{ objectFit: 'cover' }} />
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={() => document.getElementById('productImageEditFileInput').click()}
-                      className="btn btn-primary btn-sm position-absolute bottom-2 right-2 p-2 d-flex align-items-center gap-1"
-                      style={{ fontSize: '0.75rem', backgroundColor: '#4f46e5', border: 'none' }}
-                    >
-                      <FiCamera size={14} /> Change Cover
-                    </button>
-                  </div>
-                ) : (
-                  <div
-                    onClick={() => !loading && document.getElementById('productImageEditFileInput').click()}
-                    className="border border-secondary border-dashed rounded p-4 text-center cursor-pointer"
-                    style={{ borderStyle: 'dashed', backgroundColor: 'rgba(255,255,255,0.02)' }}
-                  >
-                    <FiCamera size={24} className="text-secondary mb-2" />
-                    <span className="text-secondary d-block" style={{ fontSize: '0.8rem' }}>
-                      Click to upload cover image (Max 2MB)
-                    </span>
-                  </div>
-                )}
-                <input
-                  id="productImageEditFileInput"
-                  type="file"
-                  accept="image/*"
-                  className="d-none"
-                  onChange={handleImageChange}
-                  disabled={loading}
-                />
-              </div>
-
-              {/* Gallery Images Upload */}
-              <div className="mb-4">
-                <label className="form-label text-secondary d-block" style={{ fontSize: '0.85rem' }}>
-                  Product Gallery Images (Optional)
-                </label>
-                <div className="d-flex flex-wrap gap-2 mb-2">
-                  {galleryImages.map((img, idx) => (
-                    <div key={idx} className="position-relative rounded overflow-hidden" style={{ width: '80px', height: '80px' }}>
-                      <img 
-                        src={typeof img === 'object' && img !== null ? img.previewUrl : img} 
-                        alt="Gallery item" 
-                        className="w-100 h-100" 
-                        style={{ objectFit: 'cover' }} 
-                      />
-                      <button
-                        type="button"
+                    {/* Description */}
+                    <div>
+                      <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                        Description *
+                      </label>
+                      <textarea
+                        className="form-control form-input border-0"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        placeholder="Describe product details..."
+                        rows={3}
+                        required
                         disabled={loading}
-                        onClick={() => removeGalleryImage(idx)}
-                        className="btn btn-danger btn-sm position-absolute top-1 end-1 p-1 d-flex align-items-center justify-content-center"
-                        style={{ width: '20px', height: '20px', borderRadius: '50%', padding: 0 }}
-                        title="Remove Image"
-                      >
-                        <FiX size={12} />
-                      </button>
+                      />
                     </div>
-                  ))}
-                  {galleryImages.length < 5 && (
-                    <div
-                      onClick={() => !loading && document.getElementById('productGalleryFileInput').click()}
-                      className="border border-secondary border-dashed rounded d-flex flex-column align-items-center justify-content-center cursor-pointer"
-                      style={{ width: '80px', height: '80px', borderStyle: 'dashed', backgroundColor: 'rgba(255,255,255,0.02)' }}
-                    >
-                      <FiPlus size={20} className="text-secondary" />
-                      <span className="text-secondary" style={{ fontSize: '0.65rem' }}>Add</span>
+
+                    {/* Price Ranges */}
+                    <div className="row g-2">
+                      <div className="col-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Min Price ($) *
+                        </label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          className="form-control form-input border-0"
+                          value={minimumPrice}
+                          onChange={(e) => setMinimumPrice(e.target.value)}
+                          placeholder="0.00"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
+                      <div className="col-6">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Max Price ($) *
+                        </label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          className="form-control form-input border-0"
+                          value={maximumPrice}
+                          onChange={(e) => setMaximumPrice(e.target.value)}
+                          placeholder="0.00"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
                     </div>
-                  )}
+
+                    {/* Weight Ranges */}
+                    <div className="row g-2">
+                      <div className="col-4">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Min Weight *
+                        </label>
+                        <input
+                          type="number"
+                          className="form-control form-input border-0"
+                          value={minimumWeight}
+                          onChange={(e) => setMinimumWeight(e.target.value)}
+                          placeholder="e.g. 100"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
+                      <div className="col-4">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Max Weight *
+                        </label>
+                        <input
+                          type="number"
+                          className="form-control form-input border-0"
+                          value={maximumWeight}
+                          onChange={(e) => setMaximumWeight(e.target.value)}
+                          placeholder="e.g. 500"
+                          required
+                          disabled={loading}
+                        />
+                      </div>
+                      <div className="col-4">
+                        <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                          Unit
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-input border-0"
+                          value={weightUnit}
+                          onChange={(e) => setWeightUnit(e.target.value)}
+                          placeholder="Gram"
+                          disabled={loading}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Toggles */}
+                    <div className="d-flex flex-column gap-2 mt-2">
+                      <label className="d-flex align-items-center text-secondary cursor-pointer" style={{ fontSize: '0.85rem', userSelect: 'none' }}>
+                        <input
+                          type="checkbox"
+                          checked={isAvailable}
+                          onChange={(e) => setIsAvailable(e.target.checked)}
+                          style={{ width: '18px', height: '18px', marginRight: '8px', accentColor: '#4f46e5' }}
+                          disabled={loading}
+                        />
+                        Is Available for Orders
+                      </label>
+
+                      <label className="d-flex align-items-center text-secondary cursor-pointer" style={{ fontSize: '0.85rem', userSelect: 'none' }}>
+                        <input
+                          type="checkbox"
+                          checked={isFeatured}
+                          onChange={(e) => setIsFeatured(e.target.checked)}
+                          style={{ width: '18px', height: '18px', marginRight: '8px', accentColor: '#4f46e5' }}
+                          disabled={loading}
+                        />
+                        Mark as Featured Product
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Uploads & SEO */}
+                  <div className="d-flex flex-column gap-3">
+                    {/* Cover Image Upload */}
+                    <div>
+                      <label className="form-label text-secondary d-block" style={{ fontSize: '0.85rem' }}>
+                        Product Cover Image *
+                      </label>
+
+                      {imagePreview ? (
+                        <div className="position-relative rounded mb-2 overflow-hidden" style={{ height: '150px' }}>
+                          <img src={imagePreview} alt="Preview" className="w-100 h-100" style={{ objectFit: 'contain', backgroundColor: 'var(--bg-primary)' }} />
+                          <button
+                            type="button"
+                            disabled={loading}
+                            onClick={() => document.getElementById('productImageEditFileInput').click()}
+                            className="btn btn-primary btn-sm position-absolute bottom-2 end-2 p-2 d-flex align-items-center gap-1"
+                            style={{ fontSize: '0.75rem', backgroundColor: '#4f46e5', border: 'none' }}
+                          >
+                            <FiCamera size={14} /> Change Cover
+                          </button>
+                        </div>
+                      ) : (
+                        <div
+                          onClick={() => !loading && document.getElementById('productImageEditFileInput').click()}
+                          className="drag-drop-upload-box d-flex flex-column align-items-center justify-content-center"
+                          style={{ height: '150px' }}
+                        >
+                          <FiCamera size={24} className="text-primary mb-2" />
+                          <span className="text-secondary d-block" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                            Drag & Drop to upload cover image
+                          </span>
+                          <small className="text-muted mt-1" style={{ fontSize: '0.72rem' }}>
+                            or browse files (Max 2MB)
+                          </small>
+                        </div>
+                      )}
+                      <input
+                        id="productImageEditFileInput"
+                        type="file"
+                        accept="image/*"
+                        className="d-none"
+                        onChange={handleImageChange}
+                        disabled={loading}
+                      />
+                    </div>
+
+                    {/* Gallery Images Upload */}
+                    <div>
+                      <label className="form-label text-secondary d-block" style={{ fontSize: '0.85rem' }}>
+                        Product Gallery Images (Optional)
+                      </label>
+                      <div className="d-flex flex-wrap gap-2 mb-2">
+                        {galleryImages.map((img, idx) => (
+                          <div key={idx} className="position-relative rounded overflow-hidden" style={{ width: '60px', height: '60px' }}>
+                            <img 
+                              src={typeof img === 'object' && img !== null ? img.previewUrl : img} 
+                              alt="Gallery item" 
+                              className="w-100 h-100" 
+                              style={{ objectFit: 'cover' }} 
+                            />
+                            <button
+                              type="button"
+                              disabled={loading}
+                              onClick={() => removeGalleryImage(idx)}
+                              className="btn btn-danger btn-sm position-absolute top-1 end-1 p-0 d-flex align-items-center justify-content-center"
+                              style={{ width: '16px', height: '16px', borderRadius: '50%' }}
+                              title="Remove Image"
+                            >
+                              <FiX size={10} />
+                            </button>
+                          </div>
+                        ))}
+                        {galleryImages.length < 5 && (
+                          <div
+                            onClick={() => !loading && document.getElementById('productGalleryFileInput').click()}
+                            className="border border-secondary border-dashed rounded d-flex flex-column align-items-center justify-content-center cursor-pointer"
+                            style={{ width: '60px', height: '60px', borderStyle: 'dashed', backgroundColor: 'rgba(255,255,255,0.02)' }}
+                          >
+                            <FiPlus size={16} className="text-secondary" />
+                            <span className="text-secondary" style={{ fontSize: '0.6rem' }}>Add</span>
+                          </div>
+                        )}
+                      </div>
+                      <input
+                        id="productGalleryFileInput"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="d-none"
+                        onChange={handleGalleryImagesChange}
+                        disabled={loading}
+                      />
+                    </div>
+
+                    {/* SEO Meta Title */}
+                    <div>
+                      <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                        SEO Meta Title (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control form-input border-0"
+                        value={metaTitle}
+                        onChange={(e) => setMetaTitle(e.target.value)}
+                        placeholder="Search Engine listing title"
+                        disabled={loading}
+                      />
+                    </div>
+
+                    {/* SEO Meta Description */}
+                    <div>
+                      <label className="form-label text-secondary" style={{ fontSize: '0.85rem' }}>
+                        SEO Meta Description (Optional)
+                      </label>
+                      <textarea
+                        className="form-control form-input border-0"
+                        value={metaDescription}
+                        onChange={(e) => setMetaDescription(e.target.value)}
+                        placeholder="Search Engine description tag snippet..."
+                        rows={2}
+                        disabled={loading}
+                      />
+                    </div>
+                  </div>
                 </div>
-                <input
-                  id="productGalleryFileInput"
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  className="d-none"
-                  onChange={handleGalleryImagesChange}
-                  disabled={loading}
-                />
               </div>
 
               {/* Action Buttons */}
-              <div className="d-flex justify-content-end gap-2">
+              <div className="d-flex justify-content-end gap-2 pt-3 border-top border-secondary-subtle">
                 <button
                   type="button"
                   onClick={onClose}

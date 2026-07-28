@@ -49,7 +49,7 @@ const CategoryProducts = () => {
     total: 0,
     page: 1,
     pages: 1,
-    limit: 8,
+    limit: 10,
   });
 
   // Admin Modals
@@ -99,7 +99,7 @@ const CategoryProducts = () => {
         isFeatured,
         sort,
         page,
-        limit: 8,
+        limit: 10,
       });
       if (res.success) {
         setProducts(res.data || []);

@@ -109,22 +109,22 @@ const DashboardHome = () => {
         animate={{ opacity: 1, y: 0 }}
         className="glass-card p-4 p-sm-5 mb-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4"
         style={{
-          background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(6, 182, 212, 0.08) 100%)',
-          borderColor: 'rgba(99, 102, 241, 0.25)'
+          background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(124, 58, 237, 0.05) 100%)',
+          borderColor: 'var(--border-light)'
         }}
       >
         <div>
           <span 
             className="badge mb-2.5" 
             style={{ 
-              backgroundColor: isAdmin ? 'rgba(239, 68, 68, 0.15)' : 'rgba(79, 70, 229, 0.15)',
-              color: isAdmin ? '#ef4444' : '#818cf8',
+              backgroundColor: isAdmin ? 'rgba(239, 68, 68, 0.15)' : 'var(--primary-glow)',
+              color: isAdmin ? '#ef4444' : 'var(--primary)',
               letterSpacing: '0.05em'
             }}
           >
             {isAdmin ? 'ADMINISTRATOR PRIVILEGES' : 'CUSTOMER PROFILE'}
           </span>
-          <h2 className="text-white font-weight-bold m-0" style={{ fontWeight: 800 }}>
+          <h2 className="font-weight-bold m-0" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Welcome back, {user?.fullName}!
           </h2>
           <p className="text-secondary mt-1 mb-0" style={{ fontSize: '0.9rem' }}>
@@ -137,7 +137,7 @@ const DashboardHome = () => {
           <small className="text-muted d-block" style={{ fontSize: '0.75rem', letterSpacing: '0.05em' }}>
             CURRENT DATE & SESSION
           </small>
-          <span className="text-white font-weight-bold d-block mt-1" style={{ fontSize: '1rem', color: '#06b6d4' }}>
+          <span className="font-weight-bold d-block mt-1" style={{ fontSize: '1rem', color: 'var(--accent)' }}>
             {currentDate}
           </span>
         </div>
@@ -198,12 +198,12 @@ const DashboardHome = () => {
         <div className="col-12 col-lg-8">
           <div className="glass-card p-4 h-100">
             <div className="d-flex justify-content-between align-items-center mb-4">
-              <h5 className="m-0 text-white font-weight-bold" style={{ fontWeight: 700 }}>
+              <h5 className="m-0 font-weight-bold" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                 Recent Activities
               </h5>
               <button
                 className="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-1"
-                style={{ color: '#06b6d4', fontSize: '0.85rem', fontWeight: 600 }}
+                style={{ color: 'var(--primary)', fontSize: '0.85rem', fontWeight: 600 }}
                 onClick={() => navigate(isAdmin ? '/admin/orders' : '/orders')}
               >
                 View All <FiArrowRight size={16} />
@@ -268,7 +268,7 @@ const DashboardHome = () => {
         {/* Shortcuts Panel */}
         <div className="col-12 col-lg-4">
           <div className="glass-card p-4 h-100">
-            <h5 className="mb-4 text-white font-weight-bold" style={{ fontWeight: 700 }}>
+            <h5 className="mb-4 font-weight-bold" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
               System Shortcuts
             </h5>
             <div className="d-flex flex-column gap-3">
@@ -309,9 +309,9 @@ const DashboardHome = () => {
 
               <div
                 className="p-3 rounded-3"
-                style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}
+                style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid var(--border-light)' }}
               >
-                <h6 className="text-white mb-2" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                <h6 className="mb-2" style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                   Fulfillment Status Flow
                 </h6>
                 <p className="m-0 text-secondary" style={{ fontSize: '0.8rem', lineHeight: 1.5 }}>

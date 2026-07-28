@@ -1,0 +1,68 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  background-color: var(--primary-glow);
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.04);
+}
+
+.img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 0.85rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  transition: transform 0.3s;
+}
+
+.card:hover .img {
+  transform: scale(1.08);
+  border-color: var(--primary);
+}
+
+.name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 100%;
+}
+
+.loading {
+  text-align: center;
+  padding: 2.5rem;
+  width: 100%;
+}
+
+.empty {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--text-secondary);
+  width: 100%;
+}

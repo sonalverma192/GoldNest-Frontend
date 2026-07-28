@@ -81,8 +81,9 @@ const Register = () => {
     <div
       className="d-flex justify-content-center align-items-center min-vh-100 px-3"
       style={{
-        backgroundColor: '#090d16',
-        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%)',
+        backgroundColor: 'var(--bg-primary)',
+        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.06) 0%, transparent 45%), radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 45%)',
+        transition: 'var(--transition-smooth)',
       }}
     >
       <motion.div
@@ -92,13 +93,11 @@ const Register = () => {
         className="w-100 glass-card p-4 p-sm-5"
         style={{
           maxWidth: '480px',
-          backgroundColor: 'rgba(15, 23, 42, 0.65)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
         <div className="text-center mb-4">
-          <h2 className="text-white font-weight-bold m-0" style={{ letterSpacing: '0.05em', fontWeight: 800 }}>
-            CREATE <span style={{ color: '#4f46e5' }}>ACCOUNT</span>
+          <h2 className="font-weight-bold m-0" style={{ letterSpacing: '0.05em', fontWeight: 800, color: 'var(--text-primary)' }}>
+            CREATE <span style={{ color: 'var(--primary)' }}>ACCOUNT</span>
           </h2>
           <p className="text-secondary mt-2" style={{ fontSize: '0.9rem' }}>
             Register to join and start placing orders.
@@ -111,10 +110,10 @@ const Register = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Full Name
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiUser size={16} />
               </span>
@@ -122,11 +121,12 @@ const Register = () => {
                 type="text"
                 name="register_name_random"
                 autoComplete="off"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="John Doe"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -136,10 +136,10 @@ const Register = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Email Address
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiMail size={16} />
               </span>
@@ -147,11 +147,12 @@ const Register = () => {
                 type="email"
                 name="register_email_random"
                 autoComplete="off"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@example.com"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -161,10 +162,10 @@ const Register = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Phone Number
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiPhone size={16} />
               </span>
@@ -172,26 +173,25 @@ const Register = () => {
                 type="text"
                 name="register_phone_random"
                 autoComplete="off"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 555-555-5555"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
-
-
 
           {/* Password */}
           <div className="mb-3">
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Password
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiLock size={16} />
               </span>
@@ -199,11 +199,12 @@ const Register = () => {
                 type="password"
                 name="register_password_random"
                 autoComplete="new-password"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min 6 characters"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -213,10 +214,10 @@ const Register = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Confirm Password
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiLock size={16} />
               </span>
@@ -224,11 +225,12 @@ const Register = () => {
                 type="password"
                 name="register_confirm_password_random"
                 autoComplete="new-password"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm password"
                 required
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -246,7 +248,7 @@ const Register = () => {
         <div className="text-center mt-3">
           <p className="text-secondary m-0" style={{ fontSize: '0.85rem' }}>
             Already have an account?{' '}
-            <Link to="/login" className="text-decoration-none" style={{ color: '#06b6d4', fontWeight: 600 }}>
+            <Link to="/login" className="text-decoration-none" style={{ color: 'var(--primary)', fontWeight: 600 }}>
               Sign In
             </Link>
           </p>

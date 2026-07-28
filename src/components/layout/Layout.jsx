@@ -16,12 +16,12 @@ const Layout = ({ children }) => {
   return (
     <div className="dashboard-container">
       {/* Sidebar Navigation Panel */}
-      <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
+      <Sidebar />
 
       {/* Main content right panel */}
       <div className="main-content">
         {/* Top Navbar */}
-        <Navbar toggleSidebar={toggleSidebar} />
+        <Navbar />
 
         {/* Network offline status banner */}
         {isOffline && (

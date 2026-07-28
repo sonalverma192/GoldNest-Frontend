@@ -2,12 +2,8 @@ import React from 'react';
 
 const ProductGrid = ({ children }) => {
   return (
-    <div className="row g-4">
-      {React.Children.map(children, (child) => (
-        <div className="col-12 col-sm-6 col-md-6 col-lg-3">
-          {child}
-        </div>
-      ))}
+    <div className="d-flex flex-column gap-4 w-100">
+      {children}
     </div>
   );
 };

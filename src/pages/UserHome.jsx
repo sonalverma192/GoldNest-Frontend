@@ -65,20 +65,20 @@ const UserHome = () => {
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="glass-card p-4 p-sm-5 text-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4"
+        className="glass-card p-4 p-sm-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4"
         style={{
-          background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)',
-          border: '1px solid rgba(99, 102, 241, 0.25)',
+          background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(124, 58, 237, 0.05) 100%)',
+          border: '1px solid var(--border-light)',
         }}
       >
         <div>
           <span
             className="badge rounded-pill mb-3"
-            style={{ backgroundColor: 'rgba(99,102,241,0.15)', color: '#a5b4fc', fontSize: '0.85rem' }}
+            style={{ backgroundColor: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.85rem' }}
           >
             WELCOME BACK
           </span>
-          <h1 className="display-5 font-weight-bold mb-2" style={{ fontWeight: 800 }}>
+          <h1 className="display-5 font-weight-bold mb-2" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Hello, {user?.fullName || 'Valued Shopper'}!
           </h1>
           <p className="text-secondary m-0" style={{ maxWidth: '500px', fontSize: '0.98rem', lineHeight: 1.5 }}>
@@ -94,97 +94,55 @@ const UserHome = () => {
         </button>
       </motion.div>
 
-      {/* 2. Main content split grids */}
+      {/* 2. Core Dashboard Layout Split */}
       <div className="row g-4">
-        {/* Left column: Recent Orders & Latest updates */}
+        {/* Left column: Recent Orders and popular categories */}
         <div className="col-12 col-lg-8 d-flex flex-column gap-4">
-          {/* Recent Orders card */}
-          <div className="recent-orders-card p-4">
-            <div className="d-flex justify-content-between align-items-center mb-4">
-              <h5 className="font-weight-bold m-0" style={{ fontWeight: 700 }}>
-                Recent Orders Status
-              </h5>
-              <button
-                onClick={() => navigate('/orders')}
-                className="btn btn-link text-decoration-none p-0 text-primary font-weight-bold d-flex align-items-center gap-1"
-                style={{ fontSize: '0.85rem' }}
-              >
-                <span>View All Orders</span> <FiArrowRight size={14} />
-              </button>
-            </div>
+          {/* Recent Orders table preview */}
+          <div className="glass-card p-4">
+            <h5 className="font-weight-bold m-0 mb-4" style={{ fontWeight: 700 }}>
+              Recent Orders Status
+            </h5>
 
             {recentOrders.length === 0 ? (
               <div className="text-center py-4 text-secondary">
                 <FiShoppingBag size={32} className="mb-2 text-muted" />
-                <p className="m-0" style={{ fontSize: '0.88rem' }}>No recent orders found.</p>
+                <p className="m-0">No orders placed yet.</p>
               </div>
             ) : (
-              <div className="recent-orders-table-container">
-                <table className="recent-orders-table align-middle">
+              <div className="premium-table-container">
+                <table className="premium-table">
                   <thead>
                     <tr>
-                      <th style={{ minWidth: '120px' }}>Order ID</th>
-                      <th style={{ minWidth: '60px' }}>Image</th>
-                      <th style={{ minWidth: '150px' }}>Product Name</th>
-                      <th style={{ minWidth: '120px' }}>Category</th>
-                      <th style={{ minWidth: '120px' }}>Selected Weight</th>
-                      <th style={{ minWidth: '80px' }}>Quantity</th>
-                      <th style={{ minWidth: '100px' }}>Total Price</th>
-                      <th style={{ minWidth: '120px' }}>Current Status</th>
-                      <th style={{ minWidth: '120px' }}>Order Date</th>
-                      <th className="text-end" style={{ minWidth: '100px' }}>Actions</th>
+                      <th>Product</th>
+                      <th>Quantity</th>
+                      <th>Selection</th>
+                      <th>Fulfillment</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {recentOrders.map((order) => {
-                      const categoryObj = allCategories.find((cat) => cat._id === order.categoryId);
-                      const categoryName = categoryObj ? categoryObj.name : 'N/A';
-
-                      return (
-                        <tr key={order._id}>
-                          <td className="font-monospace font-weight-medium">
-                            #{order.orderNumber}
-                          </td>
-                          <td>
-                            <div className="recent-order-product-img-wrapper">
-                              <img
-                                src={order.productImage}
-                                alt={order.productName}
-                                className="recent-order-product-img"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="font-weight-bold text-truncate d-inline-block" style={{ maxWidth: '140px' }}>
-                              {order.productName}
+                    {recentOrders.map((order) => (
+                      <tr key={order._id}>
+                        <td>
+                          <div className="d-flex align-items-center gap-2">
+                            <img
+                              src={order.product?.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=80&q=80'}
+                              alt={order.product?.name}
+                              className="rounded"
+                              style={{ width: '32px', height: '32px', objectFit: 'cover' }}
+                            />
+                            <span className="font-weight-bold text-truncate" style={{ maxWidth: '140px' }}>
+                              {order.product?.name}
                             </span>
-                          </td>
-                          <td>{categoryName}</td>
-                          <td>{order.selectedWeight} {order.weightUnit || 'Gram'}</td>
-                          <td>{order.quantity}</td>
-                          <td className="font-weight-bold">${order.calculatedPrice?.toFixed(2)}</td>
-                          <td>
-                            <OrderStatusBadge status={order.status} />
-                          </td>
-                          <td style={{ fontSize: '0.8rem' }}>
-                            {new Date(order.createdAt).toLocaleDateString(undefined, {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric'
-                            })}
-                          </td>
-                          <td className="text-end">
-                            <button
-                              onClick={() => navigate(`/orders/${order._id}`)}
-                              className="btn-track-premium"
-                            >
-                              <span>Track</span>
-                              <FiArrowRight size={12} />
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                          </div>
+                        </td>
+                        <td>{order.quantity}</td>
+                        <td>{order.selectedWeight}g</td>
+                        <td>
+                          <OrderStatusBadge status={order.status} />
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -193,7 +151,7 @@ const UserHome = () => {
 
           {/* Popular Categories Card */}
           <div className="glass-card p-4">
-            <h5 className="text-white font-weight-bold mb-4" style={{ fontWeight: 700 }}>
+            <h5 className="font-weight-bold mb-4" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
               Shop By Categories
             </h5>
 
@@ -210,8 +168,8 @@ const UserHome = () => {
                     <div
                       onClick={() => navigate(`/category/${cat._id}/products`)}
                       className="glass-card p-3 text-center cursor-pointer h-100 d-flex flex-column justify-content-between border-0 transition-all"
-                      style={{ backgroundColor: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.05)' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.03)')}
+                      style={{ backgroundColor: 'rgba(255,255,255,0.01)', border: '1px solid var(--border-light)' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-primary)')}
                       onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.01)')}
                     >
                       <img
@@ -220,7 +178,7 @@ const UserHome = () => {
                         className="rounded mb-2.5 mx-auto"
                         style={{ width: '42px', height: '42px', objectFit: 'cover' }}
                       />
-                      <h6 className="text-white text-truncate m-0" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                      <h6 className="text-truncate m-0" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {cat.name}
                       </h6>
                     </div>
@@ -236,7 +194,7 @@ const UserHome = () => {
           {/* Notifications preview card */}
           <div className="glass-card p-4">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="text-white font-weight-bold m-0" style={{ fontWeight: 700 }}>
+              <h5 className="font-weight-bold m-0" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                 Recent Alerts
               </h5>
               {unreadCount > 0 && (
@@ -259,17 +217,17 @@ const UserHome = () => {
                     onClick={() => navigate('/notifications')}
                     className="p-2.5 rounded cursor-pointer transition-all"
                     style={{
-                      backgroundColor: notif.isRead ? 'rgba(255,255,255,0.01)' : 'rgba(99,102,241,0.04)',
-                      borderLeft: notif.isRead ? '2px solid transparent' : '2px solid #4f46e5',
+                      backgroundColor: notif.isRead ? 'rgba(255,255,255,0.01)' : 'var(--primary-glow)',
+                      borderLeft: notif.isRead ? '2px solid transparent' : '2px solid var(--primary)',
                     }}
                   >
-                    <span className="d-block text-white font-weight-bold" style={{ fontSize: '0.82rem' }}>
+                    <span className="d-block font-weight-bold" style={{ fontSize: '0.82rem', color: 'var(--text-primary)' }}>
                       {notif.title}
                     </span>
                     <small className="text-secondary text-truncate-2 d-block my-1" style={{ fontSize: '0.78rem' }}>
                       {notif.message}
                     </small>
-                    <small className="text-muted" style={{ fontSize: '0.68rem' }}>
+                    <small className="text-muted d-block" style={{ fontSize: '0.7rem' }}>
                       {new Date(notif.createdAt).toLocaleDateString()}
                     </small>
                   </div>
@@ -281,7 +239,7 @@ const UserHome = () => {
           {/* Wishlist quick summary preview */}
           <div className="glass-card p-4">
             <div className="d-flex justify-content-between align-items-center mb-4">
-              <h5 className="text-white font-weight-bold m-0" style={{ fontWeight: 700 }}>
+              <h5 className="font-weight-bold m-0" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                 My Wishlist ({wishlist.length})
               </h5>
               <button
@@ -304,7 +262,7 @@ const UserHome = () => {
                   <div
                     key={item._id}
                     className="d-flex align-items-center justify-content-between gap-2 p-2.5 rounded"
-                    style={{ backgroundColor: 'rgba(255,255,255,0.01)', border: '1px solid rgba(255,255,255,0.04)' }}
+                    style={{ backgroundColor: 'rgba(255,255,255,0.01)', border: '1px solid var(--border-light)' }}
                   >
                     <div className="d-flex align-items-center gap-2">
                       <img
@@ -313,7 +271,7 @@ const UserHome = () => {
                         className="rounded"
                         style={{ width: '32px', height: '32px', objectFit: 'cover' }}
                       />
-                      <span className="text-white font-weight-bold text-truncate" style={{ maxWidth: '110px', fontSize: '0.8rem' }}>
+                      <span className="font-weight-bold text-truncate" style={{ maxWidth: '110px', fontSize: '0.8rem', color: 'var(--text-primary)' }}>
                         {item.productName}
                       </span>
                     </div>
@@ -335,12 +293,12 @@ const UserHome = () => {
       {/* 3. Product Recommendations Showcase */}
       <div>
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h4 className="text-white font-weight-bold m-0" style={{ fontWeight: 800 }}>
+          <h4 className="font-weight-bold m-0" style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
             Recommended Products For You
           </h4>
           <button
             onClick={() => navigate('/products')}
-            className="btn btn-outline-secondary px-3 py-1.5 border-0 text-white font-weight-bold"
+            className="btn btn-outline-secondary px-3 py-1.5 border-0 text-primary font-weight-bold"
             style={{ backgroundColor: 'rgba(255,255,255,0.03)', fontSize: '0.85rem' }}
           >
             Explore Catalog
@@ -373,14 +331,14 @@ const UserHome = () => {
                     {/* Details content */}
                     <div className="p-3.5 flex-grow-1 d-flex flex-column justify-content-between">
                       <div>
-                        <h6 className="text-white font-weight-bold mb-1 text-truncate">{p.productName}</h6>
+                        <h6 className="font-weight-bold mb-1 text-truncate" style={{ color: 'var(--text-primary)' }}>{p.productName}</h6>
                         <small className="text-secondary d-block mb-3">${p.minimumPrice} - ${p.maximumPrice}</small>
                       </div>
 
                       <div className="d-flex gap-2">
                         <button
                           onClick={() => navigate(`/products/${p._id}`)}
-                          className="btn btn-sm btn-outline-secondary flex-grow-1 border-0 text-white"
+                          className="btn btn-sm btn-outline-secondary flex-grow-1 border-0 text-primary"
                           style={{ backgroundColor: 'rgba(255,255,255,0.02)', fontSize: '0.78rem' }}
                         >
                           Specs

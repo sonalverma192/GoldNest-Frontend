@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ProtectedRoute from '../components/common/ProtectedRoute';
 import RoleBasedRoute from '../components/common/RoleBasedRoute';
 import Loader from '../components/common/Loader';
-import Layout from '../components/layout/Layout';
+import Layout from '../components/layout/NewLayout';
 import { AuthContext } from '../context/AuthContext';
 
 // Lazy loading route pages
@@ -11,8 +11,8 @@ const Login = lazy(() => import('../pages/Login'));
 const Register = lazy(() => import('../pages/Register'));
 const ForgotPassword = lazy(() => import('../pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/ResetPassword'));
-const DashboardHome = lazy(() => import('../pages/DashboardHome'));
-const UserHome = lazy(() => import('../pages/UserHome'));
+const DashboardHome = lazy(() => import('../pages/NewDashboardHome'));
+const UserHome = lazy(() => import('../pages/NewUserHome'));
 const Categories = lazy(() => import('../pages/Categories'));
 const Products = lazy(() => import('../pages/Products'));
 const ProductDetails = lazy(() => import('../components/products/ProductDetails'));

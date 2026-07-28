@@ -71,8 +71,9 @@ const Login = () => {
     <div
       className="d-flex justify-content-center align-items-center min-vh-100 px-3"
       style={{
-        backgroundColor: '#090d16',
-        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%)',
+        backgroundColor: 'var(--bg-primary)',
+        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.06) 0%, transparent 45%), radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.05) 0%, transparent 45%)',
+        transition: 'var(--transition-smooth)',
       }}
     >
       <motion.div
@@ -82,14 +83,12 @@ const Login = () => {
         className="w-100 glass-card p-4 p-sm-5"
         style={{
           maxWidth: '450px',
-          backgroundColor: 'rgba(15, 23, 42, 0.65)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
         {/* Title */}
         <div className="text-center mb-4">
-          <h2 className="text-white font-weight-bold m-0" style={{ letterSpacing: '0.05em', fontWeight: 800 }}>
-            Gold<span style={{ color: '#4f46e5' }}>Nest</span>
+          <h2 className="font-weight-bold m-0" style={{ letterSpacing: '0.05em', fontWeight: 800, color: 'var(--text-primary)' }}>
+            Gold<span style={{ color: 'var(--primary)' }}>Nest</span>
           </h2>
           <p className="text-secondary mt-2" style={{ fontSize: '0.9rem' }}>
             Welcome back! Please login to manage your account.
@@ -103,10 +102,10 @@ const Login = () => {
             <label className="form-label text-secondary" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
               Email or Phone Number
             </label>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiMail size={16} />
               </span>
@@ -114,12 +113,13 @@ const Login = () => {
                 type="text"
                 name="login_email_random"
                 autoComplete="off"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="name@example.com or +12345678"
                 required
                 aria-label="Email or Phone Number"
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -130,14 +130,14 @@ const Login = () => {
               <label className="form-label text-secondary m-0" style={{ fontSize: '0.85rem', fontWeight: 500 }}>
                 Password
               </label>
-              <Link to="/forgot-password" style={{ color: '#06b6d4', textDecoration: 'none', fontSize: '0.8rem', fontWeight: 600 }}>
+              <Link to="/forgot-password" style={{ color: 'var(--primary)', textDecoration: 'none', fontSize: '0.8rem', fontWeight: 600 }}>
                 Forgot Password?
               </Link>
             </div>
-            <div className="input-group">
+            <div className="input-group" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border-light)' }}>
               <span
                 className="input-group-text border-0"
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)', color: '#94a3b8' }}
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}
               >
                 <FiLock size={16} />
               </span>
@@ -145,12 +145,13 @@ const Login = () => {
                 type="password"
                 name="login_password_random"
                 autoComplete="new-password"
-                className="form-control form-input border-0"
+                className="form-control border-0"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
                 aria-label="Password"
+                style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)', boxShadow: 'none' }}
               />
             </div>
           </div>
@@ -165,12 +166,12 @@ const Login = () => {
                 style={{
                   width: '18px',
                   height: '18px',
-                  backgroundColor: 'rgba(15, 23, 42, 0.6)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  backgroundColor: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-light)',
                   borderRadius: '4px',
                   marginRight: '8px',
                   cursor: 'pointer',
-                  accentColor: '#4f46e5'
+                  accentColor: 'var(--primary)'
                 }}
               />
               Remember Me
@@ -191,7 +192,7 @@ const Login = () => {
         <div className="text-center mt-3">
           <p className="text-secondary m-0" style={{ fontSize: '0.85rem' }}>
             Don't have an account?{' '}
-            <Link to="/register" className="text-decoration-none" style={{ color: '#06b6d4', fontWeight: 600 }}>
+            <Link to="/register" className="text-decoration-none" style={{ color: 'var(--primary)', fontWeight: 600 }}>
               Create one
             </Link>
           </p>

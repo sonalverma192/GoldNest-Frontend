@@ -27,7 +27,7 @@ export const ProductProvider = ({ children }) => {
     total: 0,
     page: 1,
     pages: 1,
-    limit: 8,
+    limit: 10,
   });
 
   // Wishlist States
@@ -48,7 +48,7 @@ export const ProductProvider = ({ children }) => {
         isFeatured,
         sort,
         page,
-        limit: 8,
+        limit: 10,
       });
 
       if (res.success) {
